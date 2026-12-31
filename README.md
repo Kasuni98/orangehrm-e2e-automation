@@ -1,6 +1,6 @@
 # 💻 OrangeHRM E2E Test Automation
 
-An individual software testing and automation project for practicing and demonstrating end-to-end testing with Playwright, TypeScript, and the public OrangeHRM demo application.
+An **individual software testing and automation project** for practicing and demonstrating end-to-end testing with **Playwright, TypeScript**, and the **public OrangeHRM demo application**.
 
 The project focuses on login coverage and selected HR workflows. It uses reusable page objects, shared authentication fixtures, organized test suites, and test-owned data for supported create/update/delete scenarios.
 
