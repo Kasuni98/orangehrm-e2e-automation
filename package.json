@@ -1,0 +1,24 @@
+{
+  "name": "orangehrm-e2e-automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test --grep-invert @mutating",
+    "test:headed": "playwright test --headed --grep-invert @mutating",
+    "test:mutating": "playwright test --grep @mutating --project=chromium --workers=1",
+    "test:api": "playwright test --project=api",
+    "test:desktop": "playwright test --project=desktop",
+    "test:mobile": "playwright test --project=mobile",
+    "test:visual": "playwright test --project=visual"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
