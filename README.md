@@ -14,6 +14,7 @@ The project focuses on login coverage and selected HR workflows. It uses reusabl
 - [Technology](#technology)
 - [Coverage](#coverage)
 - [Framework Design](#framework-design)
+- [AI-Assisted Test Automation](#ai-assisted-test-automation)
 - [Project Structure](#project-structure)
 - [Prerequisites](#prerequisites)
 - [Setup](#setup)
@@ -76,14 +77,14 @@ The security-related test is a limited UI smoke check; it is not a penetration t
 | Performance | Required-field validation for the Add Review form |
 | Time and Buzz read-only checks | Required employee selection for timesheet navigation and visibility of the Buzz composer |
 
-### Coverage boundaries
+### Coverage Boundaries
 
 - The Leave lifecycle test is conditionally skipped when the shared demo has no configured Vacation leave period. A skipped test means the workflow was not exercised in that run.
 - Performance review create/edit/delete is not currently covered. The shared demo has not consistently provided an eligible reviewer.
 - The API suite currently checks the login page endpoint/bootstrap; it does not provide comprehensive authenticated API coverage.
 - Not every OrangeHRM module or feature has CRUD coverage. Navigation and selected workflows are not equivalent to exhaustive application coverage.
 
-### Project test summary
+### Project Test Summary
 
 The current Playwright listing contains **18 test specification files** and **36 test cases per browser project**. The case count includes parameterized navigation and viewport checks. Seven cases are tagged `@mutating`; the other 29 are non-mutating. The Leave lifecycle case may be skipped when its demo prerequisite is unavailable.
 
@@ -113,6 +114,18 @@ The project follows a Page Object Model (POM) approach:
 - **`playwright.config.ts`** — Test discovery, base URL, browser projects, and reporting.
 
 Tests marked with `@mutating` create, update, or delete application records. Keep assertions and test intent in the test specifications; keep reusable page interaction logic in page objects.
+
+## AI-Assisted Test Automation
+
+AI-assisted tools are used to support and accelerate automation development, including:
+
+- Generating and refining Playwright test script suggestions.
+- Assisting with test scenario implementation and automation code writing.
+- Suggesting locator strategies and reusable code improvements.
+- Supporting debugging, error analysis, and code refinement.
+- Reviewing automation scripts for readability, maintainability, and consistency.
+
+AI-generated suggestions are reviewed, validated, and adapted to the application requirements before being incorporated into the automation framework.
 
 ## Project Structure
 
@@ -210,14 +223,14 @@ The configured base URL is the public OrangeHRM demo in `playwright.config.ts`. 
 
 If they are not set, the tests use the public demo credentials defined in `data/login.data.ts`. Those defaults are for the demo only; never use production credentials in this project.
 
-PowerShell:
+**PowerShell:**
 
 ```powershell
 $env:ORANGEHRM_USERNAME = "your-test-username"
 $env:ORANGEHRM_PASSWORD = "your-test-password"
 ```
 
-macOS/Linux shell:
+**macOS/Linux shell:**
 
 ```bash
 export ORANGEHRM_USERNAME="your-test-username"
@@ -228,7 +241,7 @@ Do not commit passwords, tokens, private URLs, or other credentials. The project
 
 ## Running Tests
 
-### Non-mutating tests
+### Non-Mutating Tests
 
 The default `npm test` script excludes tests tagged `@mutating`. It runs the remaining tests in all configured browser projects:
 
@@ -236,7 +249,7 @@ The default `npm test` script excludes tests tagged `@mutating`. It runs the rem
 npm test
 ```
 
-### Mutating tests
+### Mutating Tests
 
 Run the record-changing tests in Chromium, serially:
 
@@ -244,7 +257,7 @@ Run the record-changing tests in Chromium, serially:
 npm run test:mutating
 ```
 
-### Entire Chromium suite
+### Entire Chromium Suite
 
 This includes both mutating and non-mutating tests:
 
@@ -252,7 +265,7 @@ This includes both mutating and non-mutating tests:
 npx playwright test --project=chromium --workers=1
 ```
 
-### Run a specific suite or test file
+### Run a Specific Suite or Test File
 
 ```bash
 npx playwright test tests/e2e --project=chromium
@@ -260,14 +273,14 @@ npx playwright test tests/modules --project=chromium
 npx playwright test tests/api/auth.api.spec.ts --project=chromium
 ```
 
-### Run with a visible browser or debug mode
+### Run with a Visible Browser or Debug Mode
 
 ```bash
 npx playwright test tests/e2e/login.positive.spec.ts --project=chromium --headed
 npx playwright test tests/e2e/login.positive.spec.ts --project=chromium --debug
 ```
 
-### Browser projects
+### Browser Projects
 
 The current Playwright configuration defines `chromium`, `firefox`, and `webkit`:
 
@@ -320,8 +333,8 @@ The CI command runs the full configured suite, including `@mutating` tests, agai
 - Expand module workflows and accessibility checks based on agreed requirements.
 - Add dedicated mobile-device projects and visual baselines if needed.
 
-## Owner
+## About This Project
 
-**Kasuni Nanayakkara**
+**Owner:** Kasuni Nanayakkara
 
-This is an independently maintained QA automation and learning project intended to demonstrate test design, Playwright, TypeScript, and maintainable automation structure. It is not an official OrangeHRM product or test suite.
+This is an independently maintained QA automation and learning project intended to demonstrate test design, Playwright, TypeScript, AI-assisted automation development, and maintainable automation structure. It is not an official OrangeHRM product or test suite.
