@@ -6,7 +6,7 @@ The project focuses on login coverage and selected HR workflows. It uses reusabl
 
 > **🌐 Target application:** [OrangeHRM Open Source Demo](https://opensource-demo.orangehrmlive.com/)
 >
-> This is an independent portfolio/learning project. It is not affiliated with or endorsed by OrangeHRM. The demo site is public, shared, and may change or be unavailable. Mutating tests create or modify records in that environment, so use them cautiously. Prefer an isolated test instance for regular or CI execution.
+> This is an individual portfolio/learning project. It is not affiliated with or endorsed by OrangeHRM. The demo site is public, shared, and may change or be unavailable. Mutating tests create or modify records in that environment, so use them cautiously. Prefer an isolated test instance for regular or CI execution.
 
 ## 📑 Table of Contents
 
